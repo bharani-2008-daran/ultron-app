@@ -19,6 +19,7 @@ class MainActivity : Activity() {
     private val executor = Executors.newSingleThreadExecutor()
     private lateinit var tts: TextToSpeech
     private lateinit var chat: LinearLayout
+    private lateinit var ultronCore: UltronCoreView
     private lateinit var input: EditText
     private lateinit var apiKey: String
 
@@ -64,6 +65,15 @@ class MainActivity : Activity() {
         subtitle.setTextColor(Color.LTGRAY)
 
         root.addView(subtitle)
+        ultronCore = UltronCoreView(this)
+
+root.addView(
+    ultronCore,
+    LinearLayout.LayoutParams(
+        LinearLayout.LayoutParams.MATCH_PARENT,
+        420
+    )
+
 
         val settings = Button(this)
         settings.text = "⚙ Settings"
