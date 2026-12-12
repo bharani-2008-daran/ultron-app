@@ -29,8 +29,8 @@ class MainActivity : Activity() {
         tts = TextToSpeech(this) { status ->
     if (status == TextToSpeech.SUCCESS) {
         tts.language = Locale("en", "IN")
-        tts.setPitch(0.78f)
-        tts.setSpeechRate(0.90f)
+        tts.setPitch(0.55f)
+        tts.setSpeechRate(0.82f)
     }
         }
 
