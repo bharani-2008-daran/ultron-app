@@ -72,7 +72,8 @@ root.addView(
     LinearLayout.LayoutParams(
         LinearLayout.LayoutParams.MATCH_PARENT,
         420
-    )
+    )        
+)
 
 
         val settings = Button(this)
