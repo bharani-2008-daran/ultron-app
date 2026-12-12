@@ -31,7 +31,9 @@ class MainActivity : Activity() {
         tts.language = Locale("en", "IN")
         tts.setPitch(0.55f)
         tts.setSpeechRate(0.82f)
-        speak("Systems online. Welcome back, sir.")
+        android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+    speak("Systems online. Welcome back, sir. I am ULTRON. All systems are operational. How may I assist you today.")
+}, 10000)
     }
         }
 
