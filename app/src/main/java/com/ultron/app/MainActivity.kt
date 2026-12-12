@@ -31,6 +31,7 @@ class MainActivity : Activity() {
         tts.language = Locale("en", "IN")
         tts.setPitch(0.55f)
         tts.setSpeechRate(0.82f)
+        speak("Systems online. Welcome back, sir.")
     }
         }
 
