@@ -11,10 +11,13 @@ import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 import java.util.concurrent.Executors
+import android.speech.tts.TextToSpeech
+import java.util.Locale
 
 class MainActivity : Activity() {
 
     private val executor = Executors.newSingleThreadExecutor()
+    private lateinit var tts: TextToSpeech
     private lateinit var chat: LinearLayout
     private lateinit var input: EditText
     private lateinit var apiKey: String
@@ -23,6 +26,13 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        tts = TextToSpeech(this) { status ->
+    if (status == TextToSpeech.SUCCESS) {
+        tts.language = Locale("en", "IN")
+        tts.setPitch(0.78f)
+        tts.setSpeechRate(0.90f)
+    }
+        }
 
         apiKey = getPreferences(0)
             .getString("gemini_key", "") ?: ""
@@ -115,7 +125,16 @@ class MainActivity : Activity() {
 
         chat.addView(text)
     }
-
+private fun speak(text: String) {
+    if (::tts.isInitialized) {
+        tts.speak(
+            text,
+            TextToSpeech.QUEUE_FLUSH,
+            null,
+            "ULTRON_VOICE"
+        )
+    }
+}
     private fun openSettings() {
 
         val field = EditText(this)
@@ -231,7 +250,8 @@ class MainActivity : Activity() {
                 }
 
                 runOnUiThread {
-                    addMessage("ULTRON", answer)
+    addMessage("ULTRON", answer)
+    speak(answer)
                 }
 
             } catch (e: Exception) {
